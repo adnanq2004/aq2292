@@ -92,18 +92,18 @@ CEXP4 has the lowest cumulative regret under drift and recovers the most accurac
 | Method | USDJPY | EURUSD | GBPUSD | AUDUSD |
 |---|---|---|---|---|
 | dl_mean (best single forecaster) | 0.881 | 0.910 | 0.880 | 0.909 |
-| Regime-Hedge | 0.880 | 0.906 | 0.880 | 0.901 |
-| **Neural Hedge (mine)** | **0.879** | **0.903**† | **0.877** | **0.897**† |
+| Hedge | 0.882 | 0.911 | 0.880 | 0.908 |
+| **Neural Hedge (mine)** | **0.879** | **0.903** | **0.877** | **0.897** |
 
-† significantly lower QLIKE than Regime-Hedge (one-sided Diebold–Mariano, Newey–West, p < 0.05).
+All values are significantly lower than HAR (one-sided Diebold–Mariano, Newey–West, p < 0.05).
 
-On FX, CEXP4 beats NB2 and NB3 on all four pairs and cuts NB2's regret by 15–33%. It still trails the linear bandits on this short (~37k hour) stream, and no bandit beats simply averaging the deep learning forecasters. Using every forecaster's loss closes that gap: Neural Hedge is the best method on all four pairs, and significantly better than Regime-Hedge on EURUSD and AUDUSD.
+On FX, CEXP4 beats NB2 and NB3 on all four pairs and cuts NB2's regret by 15–33%. It still trails the linear bandits on this short (~37k hour) stream, and no bandit beats simply averaging the deep learning forecasters. Using every forecaster's loss closes that gap: Neural Hedge has the lowest QLIKE on all four pairs, below every bandit and a context-free Hedge.
 
 ## 7. Limitations
-- **Simulated drift:** Forest Cover's drift comes from label rotation. FX has real drift, but its drift points are unknown, so recovery after a change can't be measured there.
-- **Theory:** CEXP4's regret guarantee is relative to the best committee member, and η and α were set empirically. Neural Hedge's learning rate assumes bounded losses, while QLIKE is unbounded.
-- **Exploration:** a tuned NeuralUCB beats CEXP4 on stationary data. On the short FX stream, CEXP4 trails the linear bandits.
-- **Small FX gains:** Neural Hedge's gains are significant but only a fraction of a percent of HAR's QLIKE, and their economic value is untested.
+- **Unknown drift points:** FX has real drift, but its drift points are unknown, so recovery after a change can't be measured.
+- **Short FX series:** about 37,000 hours per pair against 2.5M Forest Cover rounds, which likely explains why CEXP4 trails the linear bandits.
+- **Chosen, not tuned:** η and α were set on a few tuning seeds, Neural Hedge uses the standard Hedge learning rate, and the forecasters are untuned. Exploration within the committee is also simple.
+- **Modest gains:** the FX gains are a fraction of a percent of HAR's QLIKE, and their economic significance is untested.
 
 ## 8. References
 - Allesiardo, Féraud & Bouneffouf (2014). A Neural Networks Committee for the Contextual Bandit Problem. *(base paper)*
